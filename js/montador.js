@@ -40,12 +40,10 @@
     nivel.setAttribute('aria-valuemax',tamanho);
     nivel.setAttribute('aria-valuenow',volume);
     nivel.setAttribute('aria-valuetext',volume+' de '+tamanho+' ml');
-    nivel.replaceChildren();
-    for(let i=0;i<maximo();i++){
-      const parte=document.createElement('span');
-      parte.classList.toggle('ocupada',i<camadas.length);
-      nivel.append(parte);
+    if (nivel.childElementCount !== maximo()) {
+      nivel.replaceChildren(...Array.from({length:maximo()},()=>document.createElement('span')));
     }
+    [...nivel.children].forEach((parte,i)=>parte.classList.toggle('ocupada',i<camadas.length));
     for(const [id,botao] of botoes) {
       const n=camadas.filter(i=>i===id).length;
       botao.querySelector('b').textContent = n ? '×'+n : '';
@@ -68,7 +66,7 @@
     [...el('categorias').children].forEach((botao,i)=>botao.setAttribute('aria-pressed',String(i===indice)));
   }
 
-  function navegar() {
+  function navegar(evento) {
     const aberto = location.hash === '#faca-o-seu';
     if (painel.open) painel.close();
     document.body.classList.toggle('montando',aberto);
@@ -82,9 +80,10 @@
     }
     if(aberto) {
       atualizar();
-      if (el('navegacao').contains(document.activeElement)) el('titulo-monte').focus({preventScroll:true});
+      if (evento) el('titulo-monte').focus({preventScroll:true});
     } else {
       document.querySelectorAll('.voando').forEach(n=>n.remove());
+      if (evento) document.querySelector('.texto h1').focus({preventScroll:true});
     }
     window.scrollTo(0,0);
   }

@@ -8,6 +8,7 @@
   <meta name="description" content="Cinco sabores inspirados no calor do Vale. Gire a roda e crie sua combinação de açaí. Um projeto fictício da Quasar Studio.">
   <link rel="icon" href="./assets/imagens/frutos.webp">
   <link rel="preload" href="./assets/imagens/tradicional.webp" as="image">
+  <link rel="preload" href="./assets/imagens/letra-tradicional.webp" as="image">
   <link rel="preload" href="./assets/fontes/Nunito.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./css/estilo.css">
   <link rel="stylesheet" href="./css/montagem.css">
@@ -42,14 +43,32 @@
 
       <div id="mostruario">
         <div class="produtos" id="produtos" aria-hidden="true"></div>
-        <div class="texto" aria-live="polite" aria-atomic="true">
-          <h1><img id="nome" src="./assets/imagens/letra-tradicional.webp" alt="Tradicional"></h1>
-          <p id="receita">Açaí com banana, morango, granola e leite condensado.</p>
+        <div class="apresentacao">
+          <div class="texto" aria-live="polite" aria-atomic="true">
+            <h1 tabindex="-1"><img id="nome" src="./assets/imagens/letra-tradicional.webp" alt="Tradicional"></h1>
+            <p id="receita">Açaí com banana, morango, granola e leite condensado.</p>
+          </div>
+          <button type="button" class="principal personalizar" data-abrir="personalizar">Personalizar</button>
         </div>
-        <button type="button" class="principal personalizar" data-abrir="personalizar">Personalizar</button>
         <img class="frutos" src="./assets/imagens/frutos.webp" alt="">
-        <aside class="bilhete">
-          <div><b>Dica da casa</b><p id="dica">Granola só na hora de servir!</p></div>
+        <aside class="bilhete" aria-label="Avaliações ilustrativas">
+          <button class="avaliacao" type="button" aria-label="Próxima avaliação" aria-describedby="opiniao">
+            <span id="opiniao" aria-live="polite" aria-atomic="true">
+              <span class="assinante">
+                <span id="iniciais" aria-hidden="true"></span>
+                <span id="autor"></span>
+                <svg class="estrelas" viewBox="0 0 120 24" role="img" aria-label="5 de 5 estrelas">
+                  <defs>
+                    <path id="estrela" d="M12 2Q13 1 14 4L16 8L21 9Q23 9 21 11L17.5 15L18 20Q18 22 16 21L11.5 18.4L6.6 21Q5 22 5.4 19L6.4 14.6L2.6 10.5Q1 9 3.6 8.5L8.6 7.9Z"/>
+                  </defs>
+                  <use href="#estrela"/><use href="#estrela" x="24"/><use href="#estrela" x="48"/>
+                  <use href="#estrela" x="72"/><use href="#estrela" x="96"/>
+                </svg>
+              </span>
+              <span id="comentario"></span>
+            </span>
+            <span class="rodape-nota"><span>Avaliação fictícia</span><span id="paginas-nota" aria-hidden="true"></span></span>
+          </button>
         </aside>
 
         <section class="seletor" id="seletor" aria-label="Escolha um sabor" aria-roledescription="carrossel">
