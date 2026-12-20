@@ -142,9 +142,13 @@
   min-width:12em; min-height:46px;
 }
 .somente-leitor {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap}
-#copo-final {width:26%; flex-shrink:0}
+#copo-final {width:38%; height:auto; flex-shrink:0}
 #resultado .preview {gap:1rem; padding:.8em}
 #resultado .preview p {font-size:1rem;line-height:1.4}
+@media(max-width:480px) {
+  #resultado .preview {flex-direction:column; text-align:center; gap:.3rem}
+  #copo-final {width:min(55%,20svh)}
+}
 @media(min-width:981px) and (max-aspect-ratio:11/10) {
   .montando .cena {height:100svh}
   .montando .topo {height:12%}

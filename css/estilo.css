@@ -99,7 +99,6 @@ nav>[aria-current]::after{content:"";position:absolute;bottom:.06em;left:-3%;rig
   #abrir-menu[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
   #abrir-menu[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
   nav{display:none;position:absolute;right:4%;top:93%;flex-flow:column;align-items:stretch;gap:.4em;padding:1em 1.45em;background:var(--papel);border-radius:1.4rem;box-shadow:0 .8em 2em #40002225;text-align:left}
-  nav button{text-align:left}
   nav>[aria-current]::after{display:none}
   #abrir-menu[aria-expanded=true] + nav{display:flex}
   .texto{top:16.75%;left:5%;width:90%;text-align:center}
@@ -125,7 +124,7 @@ nav>[aria-current]::after{content:"";position:absolute;bottom:.06em;left:-3%;rig
   .frutos{display:none}
   .indica{right:10%;font-size:.8rem}
 }
-/* Guia de tamanhos e personalização */
+/* Resumo da receita */
 dialog{
   padding:0 clamp(1rem,3.3vw,2rem) 1.6rem;
   background:var(--papel);color:var(--tinta);border:0;border-radius:1.7rem;
@@ -142,24 +141,14 @@ h3{font-size:1.35rem;line-height:1.12;margin-bottom:.2em}
 .fechar{font:400 1.9rem/1 Arial,sans-serif;width:44px;aspect-ratio:1;border-radius:50%;background:var(--creme);flex:none}
 .fechar:hover{background:var(--tinta);color:var(--creme)}
 .preview{background:linear-gradient(108deg,var(--cor),var(--creme));border-radius:1.3rem;justify-content:flex-start;padding:.85rem 1.2rem;gap:1.4rem}
-.copo{position:relative;flex:none;width:5.3rem;aspect-ratio:.84;display:grid;place-items:center;background:#48112e;clip-path:polygon(1% 0,99% 0,88% 98%,77% 100%,23% 100%,12% 98%);scale:var(--escala);transform-origin:center bottom;transition:scale .3s ease}
-.copo img{width:71%;isolation:isolate;rotate:-4deg;z-index:1}
-.copo::after{position:absolute;inset:0;content:"";border-top:.32em solid #f9edd7;background:linear-gradient(83deg,#1c001a69 10%,transparent 18%,#fff3 26%,transparent 35%,transparent 70%,#19001e66 89%)}
 .texto-link{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .acoes{padding-top:1.1rem;border-top:1px solid #49062726}
-#comparar{display:flex;gap:.6rem;margin-top:1.4rem}
-#comparar button{flex:1;background:var(--creme);border-radius:1.2em;display:grid;place-items:center;gap:1em;padding:1.6rem .35rem 1rem;border:2px solid transparent}
-#comparar .copo{width:min(18vw,6.5rem)}
-#comparar button:hover{border-color:var(--tinta);background:#ffe395}
 .aviso{font-size:1rem;line-height:1.55;margin:1.2em 0}
 #status:not(:empty){margin-top:1em}
 #manual{width:100%;margin-top:.75rem;min-height:6rem;padding:1em;border-radius:.75rem}
 @media(max-width:480px){
   .acoes .principal{font-size:1rem;padding:.8em 1.05em}
   .preview{padding:.8rem;gap:.85rem}
-  .copo{width:4.2rem}
-  #comparar{gap:.3rem}
-  #comparar button{padding:1.2em .12em .8em}
   .cabecalho{padding:.88rem 0}
 }
 @media(prefers-reduced-motion:reduce){
