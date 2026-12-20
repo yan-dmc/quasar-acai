@@ -10,11 +10,9 @@
   const maximo = () => porcoes[tamanho];
   const cheio = () => camadas.length >= maximo();
 
-  function mostrar(id,titulo) {
-    el('guia').hidden = id !== 'guia';
-    el('resultado').hidden = id !== 'resultado';
-    el('titulo-painel').textContent = titulo;
-    if (!painel.open) painel.showModal();
+  function mostrarResumo() {
+    painel.showModal();
+    copo.mostrarEm(el('copo-final'));
     painel.scrollTop = 0;
     painel.querySelector('.fechar').focus({preventScroll:true});
   }
@@ -60,7 +58,7 @@
       botao.setAttribute('aria-pressed',String(+botao.value===tamanho));
       botao.setAttribute('aria-disabled',String(porcoes[botao.value]<camadas.length));
     }
-    canvas.setAttribute('aria-label', 'Copo transparente de '+tamanho+' ml, '+(camadas.length?volume+' ml de açaí':'vazio'));
+    canvas.setAttribute('aria-label', 'Copo transparente de '+tamanho+' ml, '+(camadas.length?volume+' ml de açaí':'vazio')+(cheio()?', com tampa transparente':''));
     instruir();
     copo.atualizar(camadas,maximo(),animar);
   }
@@ -91,15 +89,16 @@
     window.scrollTo(0,0);
   }
 
-  function personalizar(ml=500) {
+  function personalizar() {
     const sabor = sabores[Number(el('cena').dataset.sabor)];
-    tamanho = ml;
+    tamanho = 500;
     camadas = sabor.itens.map(nome=>ingredientes.find(i=>i.nome===nome).imagem);
     categoria(0);
     location.hash='faca-o-seu';
   }
 
   function mudarTamanho(ml) {
+    if (tamanho===ml) return;
     if (camadas.length > porcoes[ml]) {
       avisar('Desfaça algumas camadas para usar um copo menor.');
       return;
@@ -201,19 +200,6 @@
     escolha.textContent=ml+' ml';
     escolha.onclick=()=>mudarTamanho(ml);
     el('tamanhos').append(escolha);
-    const comparar=escolha.cloneNode(true);
-    const mini=document.createElement('div');
-    mini.className='copo';
-    mini.setAttribute('aria-hidden','true');
-    mini.style.setProperty('--escala',Math.cbrt(ml/700));
-    mini.append(document.querySelector('.marca img').cloneNode());
-    comparar.prepend(mini);
-    comparar.onclick=()=>{
-      painel.close();
-      if(monte.hidden) personalizar(ml);
-      else mudarTamanho(ml);
-    };
-    el('comparar').append(comparar);
   }
 
   el('limpar').onclick=()=>{
@@ -242,13 +228,9 @@
     mensagem='Açaí de '+tamanho+' ml'+(lista?' com '+lista:' sem complementos')+'.';
     el('medida-final').textContent='Açaí de '+tamanho+' ml';
     el('lista-final').textContent=lista?lista[0].toUpperCase()+lista.slice(1)+'.':'Sem complementos.';
-    copo.atualizar(camadas,maximo());
-    const resumo=el('copo-final').getContext('2d');
-    resumo.clearRect(0,0,330,400);
-    resumo.drawImage(canvas,0,0,330,400);
     el('manual').hidden=true;
     el('status').textContent='';
-    mostrar('resultado','Sua combinação');
+    mostrarResumo();
   };
   el('editar').onclick=()=>painel.close();
   el('copiar').onclick=async()=>{
@@ -264,14 +246,14 @@
     }
   };
 
-  document.querySelector('[data-abrir="personalizar"]').onclick=()=>personalizar();
-  document.querySelector('[data-abrir="guia"]').onclick=()=>mostrar('guia','Guia de tamanhos');
+  document.querySelector('[data-abrir="personalizar"]').onclick=personalizar;
   painel.querySelector('.fechar').onclick=()=>painel.close();
   painel.addEventListener('click',e=>{
     const r=painel.getBoundingClientRect();
     if(e.target===painel && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) painel.close();
   });
   painel.addEventListener('close',()=>{
+    copo.mostrarEm(null);
     if(document.activeElement===document.body && getComputedStyle(el('navegacao')).display==='none') el('abrir-menu').focus({preventScroll:true});
   });
   window.addEventListener('hashchange',navegar);

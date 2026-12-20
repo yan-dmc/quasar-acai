@@ -8,6 +8,7 @@ class CopoAcai {
     this.giro = 0;
     this.inclinacao = 0.206;
     this.nivel = 0;
+    this.fecho = 0;
     this.camadas = [];
     this.quedas = [];
     this.maximo = 5;
@@ -114,6 +115,73 @@ class CopoAcai {
     for(const [y,r,w,cor] of [[-145,139,4,'#632b4a69'],[-149,139,10,'#553144aa'],[-149,139,8,metal],[-148,139,2,'#6a345976'],[-152,139,2.1,'#ffffff'],[-153.5,136,1,'#91566d85']]){
       this.caminho(this.anel(y,r,arco),null,cor,w);
     }
+  }
+
+  // A aba da tampa envolve a borda. O arco de trás fica atrás das frutas.
+  tampa(frente, distancia, opacidade) {
+    const g=this.ctx, y=-158-distancia, arco=frente?'frente':'tras';
+    g.save();
+    g.globalAlpha=opacidade;
+    if (frente) this.cupula(y);
+    const aba=this.luz(17,313,[
+      [0,'#522640b0'],[.035,'#fffffff2'],[.16,'#fffaf38c'],[.28,'#8c667164'],
+      [.47,'#fffef6bb'],[.65,'#d8f8ff88'],[.86,'#82596763'],[.96,'#ffffffed'],[1,'#5b3849aa']
+    ]);
+    const linha=(dy,r)=>this.anel(y+dy,r,arco);
+    this.caminho([...linha(0,134),...linha(3,143).reverse()],aba,'#6a3d5266',1);
+    this.caminho([...linha(3,143),...linha(13,144).reverse()],aba,'#63314d99',1.1);
+    this.caminho(linha(3,143),null,'#fffefa',2.5);
+    this.caminho(linha(10,144),null,'#5a25386e',1.5);
+    this.caminho(linha(11.5,144),null,'#fffbf1de',1.7);
+    g.restore();
+  }
+
+  cupula(y) {
+    const g=this.ctx, r=134, altura=108;
+    const ponto=(a,b)=>this.projetar(a,r*Math.cos(b),y-altura*Math.sin(b));
+    const [direita,base]=ponto(1.51,0), raio=direita-165;
+    const topo=ponto(0,Math.PI/2)[1]-2;
+    const perfil=Array.from({length:65},(_,i)=>{
+      const t=i*Math.PI/64;
+      return [165-raio*Math.cos(t),base-(base-topo)*Math.sin(t)];
+    });
+    const vidro=this.luz(165-raio,direita,[
+      [0,'#5523448f'],[.02,'#fffffff2'],[.068,'#fffaf879'],[.17,'#f5f9ff3d'],
+      [.39,'#ffffff17'],[.66,'#eef5ff0d'],[.86,'#e6faff46'],[.94,'#82556359'],
+      [.975,'#fffdf3da'],[1,'#63364f86']
+    ]);
+    g.save();
+    this.caminho([...perfil,...this.anel(y,r,'frente').reverse()],vidro,'#623351a3',1.7);
+    g.clip();
+    const brilho=g.createLinearGradient(0,topo,0,base);
+    brilho.addColorStop(0,'#ffffffff');
+    brilho.addColorStop(.055,'#fffcf480');
+    brilho.addColorStop(.25,'#f6f4ff20');
+    brilho.addColorStop(.8,'#ffffff00');
+    brilho.addColorStop(1,'#7539561c');
+    g.fillStyle=brilho;
+    g.fillRect(0,topo,330,base-topo+50);
+    this.caminho(perfil.map(([x,v])=>[165+(x-165)*.979,v+3.4]),null,'#ffffffd9',2.2);
+    this.caminho(perfil.map(([x,v])=>[165+(x-165)*.957,v+5.3]),null,'#81445b44',.9);
+    // As reflexões das luzes se curvam sobre a superfície da cúpula.
+    const reflexo=(a,b,inicio,fim,cor)=>{
+      const lado=ang=>Array.from({length:25},(_,i)=>ponto(ang,inicio+(fim-inicio)*i/24));
+      this.caminho([...lado(a),...lado(b).reverse()],cor);
+    };
+    reflexo(-1.14,-1.08,.10,1.06,'#ffffffdb');
+    reflexo(-1.04,-.76,.22,1.13,'#fffefa9e');
+    reflexo(-.74,-.71,.24,1.14,'#ffffffe0');
+    reflexo(.66,.76,.28,.84,'#ffffff6e');
+    reflexo(1.2,1.27,.07,1.14,'#fffeecc9');
+    for(let i=1;i<=48;i++) {
+      const a=(i*2.4+this.giro)%(2*Math.PI)-Math.PI;
+      if(Math.abs(a)>1.33) continue;
+      const [x,v]=ponto(a,.11+.93*Math.sin(37.6*i*i)**2);
+      const tam=.65+1.4*Math.cos(i*17)**6;
+      g.fillStyle='#58324543';g.beginPath();g.arc(x,v,tam,0,2*Math.PI);g.fill();
+      g.fillStyle='#ffffffec';g.beginPath();g.arc(x-.25*tam,v-.33*tam,.61*tam,0,2*Math.PI);g.fill();
+    }
+    g.restore();
   }
 
   // Textura cilíndrica do adesivo. Cada fatia acompanha a profundidade da parede.
@@ -273,9 +341,23 @@ class CopoAcai {
     }
   }
 
+  // Espelha também os últimos quadros se o resumo abrir durante o encaixe.
+  mostrarEm(canvas) {
+    this.resumo=canvas?.getContext('2d');
+    if (this.resumo) this.desenhar();
+  }
+
   desenhar() {
     const g=this.ctx;
     g.clearRect(0,0,330,400);
+    // Abre espaço no enquadramento sem deslocar o pé do copo.
+    const suave=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+    const escala=1-.188*suave(this.fecho/.38);
+    const opacidade=suave((this.fecho-.24)/.15);
+    const distancia=this.fecho<.81 ? 122*(1-suave((this.fecho-.24)/.57))
+      : 2.8*Math.sin(Math.PI*(this.fecho-.81)/.19);
+    g.save();
+    g.translate(165,368);g.scale(escala,escala);g.translate(-165,-368);
     g.save();
     g.translate(165,361);g.scale(1,.17);
     const sombra=g.createRadialGradient(0,0,5,0,0,151);
@@ -289,6 +371,7 @@ class CopoAcai {
     this.caminho(this.anel(141,88),null,'#ffffffc7',2);
     this.parede(false);
     this.borda(false);
+    if(opacidade) this.tampa(false,distancia,opacidade);
     const ativas=Math.min(this.camadas.length,Math.ceil(this.nivel));
     for(let i=0; i<ativas; i++) {
       const baixo=this.altura(i/this.maximo);
@@ -301,16 +384,35 @@ class CopoAcai {
     this.parede(true);
     this.caminho(this.anel(146,this.raio(146),'frente'),null,'#fffef2ba',2.2);
     this.borda(true);
+    if(opacidade) this.tampa(true,distancia,opacidade);
+    g.restore();
+    if(this.resumo) {
+      this.resumo.clearRect(0,0,this.resumo.canvas.width,this.resumo.canvas.height);
+      this.resumo.drawImage(this.canvas,0,0,this.resumo.canvas.width,this.resumo.canvas.height);
+    }
+  }
+
+  tampar() {
+    const inicio=performance.now();
+    const quadro=tempo=>{
+      this.fecho=this.reduzir.matches?1:Math.min(1,Math.max(0,(tempo-inicio)/820));
+      this.desenhar();
+      if(this.fecho<1) this.quadro=requestAnimationFrame(quadro);
+    };
+    this.quadro=requestAnimationFrame(quadro);
   }
 
   atualizar(camadas,maximo,animar=false) {
     cancelAnimationFrame(this.quadro);
+    const cheio=camadas.length===maximo;
+    this.fecho=cheio && (this.reduzir.matches || this.fecho===1) ? 1 : 0;
     this.camadas=[...camadas];
     this.maximo=maximo;
     if(!animar || this.reduzir.matches || camadas.length<=this.nivel){
       this.quedas=[];
       this.nivel=camadas.length;
       this.desenhar();
+      if(cheio && !this.fecho) this.tampar();
       return;
     }
     const origem=this.nivel;
@@ -326,6 +428,7 @@ class CopoAcai {
       }
       if(t>0 || this.quedas.length) this.desenhar();
       if(t<1) this.quadro=requestAnimationFrame(quadro);
+      else if(cheio) this.tampar();
     };
     this.quadro=requestAnimationFrame(quadro);
   }
