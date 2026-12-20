@@ -130,6 +130,11 @@
 #nivel {display:flex; gap:.24em; width:min(80%,16em)}
 #nivel span {flex:1; height:.63em; border-radius:1em; background:#68284327; transition:background .25s}
 #nivel .ocupada {background:#741540}
+@media(prefers-reduced-motion:no-preference){
+  #nivel .ocupada{animation:pulsar .32s ease-out}
+  .barra-monte{animation:subir .36s .1s ease-out backwards}
+}
+@keyframes pulsar{50%{scale:1 1.48}}
 .acoes-monte {justify-self:end; gap:.33em}
 .acoes-monte button:not(.principal) {
   display:grid; place-items:center; min-width:44px; width:2.85em; aspect-ratio:1;
@@ -209,6 +214,37 @@
   .acoes-monte {gap:.35rem}
   #categorias {gap:0}
   .grupo .ingrediente {font-size:.82rem}
+}
+/* No celular deitado, os controles ficam na mesma linha. */
+@media (min-width:540px) and (max-width:980px) and (max-height:600px) and (min-aspect-ratio:11/10) {
+  .montando .cena {min-height:22rem}
+  #monte {padding-top:17cqh; grid-template-rows:13cqh 1fr 2.9rem 4.05rem}
+  .chamada h1 {width:31cqh}
+  .chamada p {font-size:.9rem; margin-top:.45cqh}
+  .grupo {--lado:min(12.5cqh,10cqw)}
+  .grupo .ingrediente {font-size:.875rem; gap:.18rem}
+  .ingrediente:nth-child(-n+2) {top:1%}
+  .ingrediente:nth-child(n+3) {top:52%}
+  .grupo-3 .ingrediente:nth-child(2) {top:26%}
+  .ingrediente b {right:20%}
+  #categorias {font-size:.93rem; justify-content:center; gap:5cqw}
+  .barra-monte {
+    grid-template-columns:1fr minmax(5.9rem,.78fr) auto;
+    grid-template-rows:1fr; padding:0 1.3cqw; gap:.4rem; font-size:.875rem
+  }
+  .acoes-monte {grid-column:auto; gap:.28rem}
+  .acoes-monte .principal {margin:0; min-width:0; padding:.55rem .74rem}
+  #tamanhos button {font-size:.875rem}
+}
+@media (min-width:540px) and (max-height:540px) {
+  dialog {padding-bottom:.65rem}
+  .cabecalho {padding:.36rem 0}
+  .cabecalho h2 {font-size:1.48rem}
+  #resultado .preview {padding:.36em .78em}
+  #copo-final {width:min(29%,25svh)}
+  .aviso {margin:.5em 0;line-height:1.25}
+  .acoes {padding-top:.4rem}
+  .acoes .principal {padding:.55rem 1.2rem;min-height:44px}
 }
 #copo-3d[data-ml="300"] { scale:.91; transform-origin:50% 75% }
 #copo-3d[data-ml="700"] { scale:1.045 }
