@@ -10,8 +10,10 @@
   <link rel="preload" href="./assets/imagens/tradicional.webp" as="image">
   <link rel="preload" href="./assets/fontes/Nunito.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="./css/montagem.css">
   <script src="./js/sabores.js" defer></script>
   <script src="./js/roda.js" defer></script>
+  <script src="./js/copo.js" defer></script>
   <script src="./js/montador.js" defer></script>
 </head>
 <body>
@@ -33,34 +35,68 @@
         <button id="abrir-menu" type="button" aria-controls="navegacao" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span></button>
         <nav aria-label="Navegação principal" id="navegacao">
           <a href="#inicio" aria-current="page">Início</a>
-          <button type="button" data-abrir="novo">Faça o seu</button>
+          <a href="#faca-o-seu" id="nav-monte">Faça o seu</a>
           <button type="button" data-abrir="guia">Guia de tamanhos</button>
         </nav>
         <div class="assinatura"><b>Quasar Studio</b> <span>Projeto fictício</span></div>
       </header>
 
-      <div class="produtos" id="produtos" aria-hidden="true"></div>
-      <div class="texto" aria-live="polite" aria-atomic="true">
-        <h1><img id="nome" src="./assets/imagens/letra-tradicional.webp" alt="Tradicional"></h1>
-        <p id="receita">Açaí com banana, morango, granola e leite condensado.</p>
-      </div>
-      <button type="button" class="principal personalizar" data-abrir="personalizar">Personalizar</button>
-      <img class="frutos" src="./assets/imagens/frutos.webp" alt="">
-      <aside class="bilhete">
-        <div><b>Dica da casa</b><p id="dica">Granola só na hora de servir!</p></div>
-      </aside>
-
-      <section class="seletor" id="seletor" aria-label="Escolha um sabor" aria-roledescription="carrossel">
-        <div class="disco">
-          <div class="tracos" aria-hidden="true"></div>
-          <svg viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M78 299A291 291 0 0 1 297 78M66 280L78 299L98 285M277 66L297 78L283 98"/>
-          </svg>
-          <div class="indica"><strong>Gire para<br>escolher</strong><span id="indice" aria-hidden="true">01 / 05</span></div>
-          <button class="anterior" type="button" aria-label="Sabor anterior"></button>
-          <button class="proximo" type="button" aria-label="Próximo sabor"></button>
+      <div id="mostruario">
+        <div class="produtos" id="produtos" aria-hidden="true"></div>
+        <div class="texto" aria-live="polite" aria-atomic="true">
+          <h1><img id="nome" src="./assets/imagens/letra-tradicional.webp" alt="Tradicional"></h1>
+          <p id="receita">Açaí com banana, morango, granola e leite condensado.</p>
         </div>
-        <div id="rotulos"></div>
+        <button type="button" class="principal personalizar" data-abrir="personalizar">Personalizar</button>
+        <img class="frutos" src="./assets/imagens/frutos.webp" alt="">
+        <aside class="bilhete">
+          <div><b>Dica da casa</b><p id="dica">Granola só na hora de servir!</p></div>
+        </aside>
+
+        <section class="seletor" id="seletor" aria-label="Escolha um sabor" aria-roledescription="carrossel">
+          <div class="disco">
+            <div class="tracos" aria-hidden="true"></div>
+            <svg viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M78 299A291 291 0 0 1 297 78M66 280L78 299L98 285M277 66L297 78L283 98"/>
+            </svg>
+            <div class="indica"><strong>Gire para<br>escolher</strong><span id="indice" aria-hidden="true">01 / 05</span></div>
+            <button class="anterior" type="button" aria-label="Sabor anterior"></button>
+            <button class="proximo" type="button" aria-label="Próximo sabor"></button>
+          </div>
+          <div id="rotulos"></div>
+        </section>
+      </div>
+      <section id="monte" aria-labelledby="titulo-monte" hidden>
+        <div class="chamada">
+          <h1 id="titulo-monte" tabindex="-1"><img src="./assets/montagem/titulo.webp" alt="Monte seu açaí"></h1>
+          <p id="instrucao">Toque nos ingredientes para encher o copo.</p>
+        </div>
+        <div class="bancada">
+          <div class="palco">
+            <canvas id="copo-3d" width="660" height="800" tabindex="0" role="img"
+              aria-label="Copo transparente vazio" aria-describedby="dica-giro"></canvas>
+            <p id="dica-giro"><svg aria-hidden="true" viewBox="0 0 36 19"><path d="M27 4C24-1 3 2 2 9s25 12 32 1M23 5l5-.4L27 1"/></svg>Arraste para girar</p>
+          </div>
+          <div id="grupos"></div>
+        </div>
+        <div id="categorias" role="group" aria-label="Grupos de ingredientes"></div>
+        <div class="barra-monte">
+          <div id="tamanhos" role="group" aria-label="Tamanho do copo"></div>
+          <div class="medidor">
+            <strong id="quantidade">0 / 500 ml</strong>
+            <div id="nivel" role="progressbar" aria-label="Volume do copo" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"></div>
+          </div>
+          <div class="acoes-monte">
+            <button type="button" id="desfazer" aria-label="Desfazer última camada" title="Desfazer última camada" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v7h7M4 11C7 5 14 4 18 8s3 12-4 13c-3 .4-6-.8-7.7-3"/></svg>
+            </button>
+            <button type="button" id="limpar" aria-label="Esvaziar copo" title="Esvaziar copo" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1.3 14q.1 1 1.2 1h9q1.1 0 1.2-1L19 6M10 10v7m4-7v7"/></svg>
+            </button>
+            <button type="button" class="principal" id="concluir">Completar com açaí</button>
+          </div>
+        </div>
+        <span class="somente-leitor" role="status" id="anuncio"></span>
       </section>
     </div>
   </main>
@@ -73,22 +109,8 @@
       <p>Escolha o copo para personalizar seu açaí.</p>
       <div id="comparar"></div>
     </div>
-    <section id="montador" hidden>
-      <div class="preview">
-        <div id="copo" class="copo" aria-hidden="true"><div class="recheio"></div><img src="./assets/imagens/marca.webp" alt=""></div>
-        <div class="resumo-copo"><h3 id="nome-base"></h3><span id="quantidade"></span><button type="button" class="texto-link" id="limpar">Limpar ingredientes</button></div>
-      </div>
-      <div class="opcoes">
-        <fieldset><legend>Tamanho</legend><div id="tamanhos" class="itens"></div></fieldset>
-        <div id="ingredientes"></div>
-      </div>
-      <div class="acoes">
-        <button type="button" id="restaurar" class="texto-link">Restaurar</button>
-        <button type="button" class="principal" id="concluir">Ver combinação</button>
-      </div>
-    </section>
     <section id="resultado" hidden>
-      <div class="preview"><div id="copo-final" class="copo" aria-hidden="true"></div><div><h3 id="medida-final"></h3><p id="lista-final"></p></div></div>
+      <div class="preview"><canvas id="copo-final" width="330" height="400" aria-hidden="true"></canvas><div><h3 id="medida-final"></h3><p id="lista-final"></p></div></div>
       <p class="aviso">Você pode guardar a receita. Este projeto da Quasar Studio é fictício e não recebe pedidos.</p>
       <div class="acoes"><button type="button" class="texto-link" id="editar">Editar</button><button type="button" class="principal" id="copiar">Copiar receita</button></div>
       <p role="status" id="status"></p>
