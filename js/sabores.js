@@ -37,9 +37,25 @@ const sabores = [
   }
 ];
 
-const complementos = {
-  'Frutas': {'Banana':'#ffe5a1', 'Morango':'#df2340', 'Manga':'#ffa50d', 'Acerola':'#ec4933'},
-  'Cremes e cobertura': {'Creme de leite em pó':'#fff0cc', 'Creme de cajá-umbu':'#ff9c00', 'Creme de coco':'#fffaf2', 'Leite condensado':'#ffeeb2'},
-  'Crocantes e doces': {'Granola':'#ab5422', 'Biscoito em flor':'#e99d42', 'Cocada':'#fff3db', 'Castanha-de-caju':'#ce7f32'}
-};
+// Cada fileira da imagem ingredientes.webp corresponde a um grupo.
+// O nome completo é usado na receita. O curto aparece abaixo da imagem.
+const grupos = [
+  { nome: 'Frutas', itens: [
+    ['Morango'], ['Banana'], ['Manga'], ['Acerola']
+  ] },
+  { nome: 'Cremes', itens: [
+    ['Creme de leite em pó', 'Leite em pó'], ['Creme de cajá-umbu', 'Cajá-umbu'],
+    ['Creme de coco', 'Coco'], ['Creme de avelã', 'Avelã']
+  ] },
+  { nome: 'Crocantes', itens: [
+    ['Granola'], ['Biscoito em flor', 'Biscoito'], ['Cocada'], ['Castanha-de-caju', 'Castanha']
+  ] },
+  { nome: 'Caldas', itens: [
+    ['Leite condensado'], ['Calda de morango', 'Morango'], ['Calda de chocolate', 'Chocolate']
+  ] }
+];
+
+const ingredientes = grupos.flatMap((grupo, linha) => grupo.itens.map(([nome, curto], coluna) =>
+  ({ nome, curto: curto || nome, imagem: linha * 4 + coluna, grupo: linha })));
 const medidas = [300, 500, 700];
+const porcoes = { 300: 4, 500: 5, 700: 7 };

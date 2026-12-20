@@ -34,7 +34,7 @@ body:has(dialog[open]){overflow:hidden}
 nav{display:flex;align-items:center;gap:clamp(1.2rem,4.6cqw,6rem);font-size:clamp(1rem,1.64cqw,2.2rem)}
 nav>*{position:relative;padding:.64rem 0;font-weight:700;line-height:1.2;transition:color .2s}
 nav>*:hover{color:var(--destaque)}
-nav>a::after{content:"";position:absolute;bottom:.06em;left:-3%;right:-3%;height:.18em;border-radius:100%;background:#ef6613;transform:rotate(-3deg)}
+nav>[aria-current]::after{content:"";position:absolute;bottom:.06em;left:-3%;right:-3%;height:.18em;border-radius:100%;background:#ef6613;transform:rotate(-3deg)}
 .assinatura{font:700 clamp(.875rem,1.31cqw,1.75rem)/1.25 DMSans,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-align:center;border:.105em solid;border-radius:4em;padding:.4em 1.22em}
 .assinatura span{display:block;font-size:max(.75em,.75rem);letter-spacing:.12em}
 .assinatura b{font-weight:700}
@@ -100,7 +100,7 @@ nav>a::after{content:"";position:absolute;bottom:.06em;left:-3%;right:-3%;height
   #abrir-menu[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
   nav{display:none;position:absolute;right:4%;top:93%;flex-flow:column;align-items:stretch;gap:.4em;padding:1em 1.45em;background:var(--papel);border-radius:1.4rem;box-shadow:0 .8em 2em #40002225;text-align:left}
   nav button{text-align:left}
-  nav>a::after{display:none}
+  nav>[aria-current]::after{display:none}
   #abrir-menu[aria-expanded=true] + nav{display:flex}
   .texto{top:16.75%;left:5%;width:90%;text-align:center}
   .texto h1{height:13.4cqh}
@@ -145,25 +145,8 @@ h3{font-size:1.35rem;line-height:1.12;margin-bottom:.2em}
 .copo{position:relative;flex:none;width:5.3rem;aspect-ratio:.84;display:grid;place-items:center;background:#48112e;clip-path:polygon(1% 0,99% 0,88% 98%,77% 100%,23% 100%,12% 98%);scale:var(--escala);transform-origin:center bottom;transition:scale .3s ease}
 .copo img{width:71%;isolation:isolate;rotate:-4deg;z-index:1}
 .copo::after{position:absolute;inset:0;content:"";border-top:.32em solid #f9edd7;background:linear-gradient(83deg,#1c001a69 10%,transparent 18%,#fff3 26%,transparent 35%,transparent 70%,#19001e66 89%)}
-.recheio{position:absolute;inset:3% 0 0;display:flex;flex-direction:column-reverse;justify-content:space-evenly;rotate:-5deg;scale:1.07}
-.recheio i{height:13%;max-height:12px;flex-shrink:1;margin:.12em 0;border-radius:45%;animation:entrar .2s}
-.texto-link{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-align:left}
-.texto-link:disabled{opacity:.52;cursor:default}
-#quantidade{display:block}
-fieldset{border:0;min-width:0;margin:1.15rem 0}
-legend{margin-bottom:.42rem;font-size:1.1rem}
-.itens{display:flex;flex-wrap:wrap;gap:.48rem}
-.itens label{position:relative;display:grid;cursor:pointer}
-.itens input{position:absolute;opacity:0;width:1px;height:1px}
-.itens span{display:flex;align-items:center;justify-content:center;min-height:44px;gap:.5em;font-size:1rem;border-radius:1.8em;padding:.51em .82em;border:1.5px solid #46062b3d;background:#fffdf5;transition:background .18s}
-.itens input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
-.itens label:hover span{border-color:var(--tinta)}
-.itens input:checked+span{background:var(--tinta);color:var(--papel)}
-.itens input[type=checkbox]+span::before{content:"";background:var(--amostra);width:1em;height:1em;border-radius:50%;box-shadow:inset 0 0 0 1px #3c072737}
-.itens input[type=checkbox]:checked+span::before{content:"✓";color:var(--tinta);background:var(--creme);text-align:center;line-height:1}
-#tamanhos label{flex:1 1 auto}
+.texto-link{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .acoes{padding-top:1.1rem;border-top:1px solid #49062726}
-#montador .acoes{position:sticky;bottom:-1.65rem;background:var(--papel);padding-bottom:1.1rem;margin-bottom:-1rem}
 #comparar{display:flex;gap:.6rem;margin-top:1.4rem}
 #comparar button{flex:1;background:var(--creme);border-radius:1.2em;display:grid;place-items:center;gap:1em;padding:1.6rem .35rem 1rem;border:2px solid transparent}
 #comparar .copo{width:min(18vw,6.5rem)}
@@ -177,7 +160,6 @@ legend{margin-bottom:.42rem;font-size:1.1rem}
   .copo{width:4.2rem}
   #comparar{gap:.3rem}
   #comparar button{padding:1.2em .12em .8em}
-  .itens span{font-size:.94rem;padding:.5em .65em}
   .cabecalho{padding:.88rem 0}
 }
 @media(prefers-reduced-motion:reduce){

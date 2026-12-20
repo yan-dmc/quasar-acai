@@ -211,8 +211,9 @@
     if (e.target.closest('a[href="#inicio"]')) girar(Math.round(posicao/total)*total);
   });
   document.addEventListener('keydown', e => {
-    if (painel.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') abrirMenu(false);
+    if (!procurar('#monte').hidden || painel.open || e.ctrlKey || e.metaKey || e.altKey) return;
+
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       passo(e.key === 'ArrowRight' ? 1 : -1);
@@ -226,6 +227,8 @@
   atualizarOnda();
   reduzir.addEventListener('change', atualizarOnda);
   emPe.addEventListener('change', () => { abrirMenu(false); medir(); });
-  new ResizeObserver(medir).observe(cena);
+  const dimensoes = new ResizeObserver(medir);
+  dimensoes.observe(cena);
+  dimensoes.observe(seletor);
   medir();
 })();
