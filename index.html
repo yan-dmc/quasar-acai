@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffefc9">
+  <title>40° Açaí · Quasar Studio</title>
+  <meta name="description" content="Cinco sabores inspirados no calor do Vale. Gire a roda e crie sua combinação de açaí. Um projeto fictício da Quasar Studio.">
+  <link rel="icon" href="./assets/imagens/frutos.webp">
+  <link rel="preload" href="./assets/imagens/tradicional.webp" as="image">
+  <link rel="preload" href="./assets/fontes/Nunito.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <script src="./js/sabores.js" defer></script>
+  <script src="./js/roda.js" defer></script>
+  <script src="./js/montador.js" defer></script>
+</head>
+<body>
+  <main class="vitrine" id="inicio" aria-label="Sabores da 40 graus Açaí">
+    <div id="cores" aria-hidden="true"></div>
+    <div class="luz" aria-hidden="true">
+      <i class="folha direita"></i><i class="folha canto"></i>
+      <i class="folha esquerda"></i><i class="folha base"></i>
+    </div>
+    <div class="cena" id="cena">
+      <header class="topo">
+        <svg class="onda" viewBox="0 0 1600 145" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M0 0H1600V101Q1380 140 1100 110T450 108T0 103Z">
+            <animate attributeName="d" dur="11s" repeatCount="indefinite"
+              values="M0 0H1600V101Q1380 140 1100 110T450 108T0 103Z;M0 0H1600V117Q1310 78 1050 107T470 119T0 111Z;M0 0H1600V101Q1380 140 1100 110T450 108T0 103Z"/>
+          </path>
+        </svg>
+        <a class="marca" href="#inicio" aria-label="40° Açaí, início"><img src="./assets/imagens/marca.webp" alt="40° Açaí"></a>
+        <button id="abrir-menu" type="button" aria-controls="navegacao" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span></button>
+        <nav aria-label="Navegação principal" id="navegacao">
+          <a href="#inicio" aria-current="page">Início</a>
+          <button type="button" data-abrir="novo">Faça o seu</button>
+          <button type="button" data-abrir="guia">Guia de tamanhos</button>
+        </nav>
+        <div class="assinatura"><b>Quasar Studio</b> <span>Projeto fictício</span></div>
+      </header>
+
+      <div class="produtos" id="produtos" aria-hidden="true"></div>
+      <div class="texto" aria-live="polite" aria-atomic="true">
+        <h1><img id="nome" src="./assets/imagens/letra-tradicional.webp" alt="Tradicional"></h1>
+        <p id="receita">Açaí com banana, morango, granola e leite condensado.</p>
+      </div>
+      <button type="button" class="principal personalizar" data-abrir="personalizar">Personalizar</button>
+      <img class="frutos" src="./assets/imagens/frutos.webp" alt="">
+      <aside class="bilhete">
+        <div><b>Dica da casa</b><p id="dica">Granola só na hora de servir!</p></div>
+      </aside>
+
+      <section class="seletor" id="seletor" aria-label="Escolha um sabor" aria-roledescription="carrossel">
+        <div class="disco">
+          <div class="tracos" aria-hidden="true"></div>
+          <svg viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M78 299A291 291 0 0 1 297 78M66 280L78 299L98 285M277 66L297 78L283 98"/>
+          </svg>
+          <div class="indica"><strong>Gire para<br>escolher</strong><span id="indice" aria-hidden="true">01 / 05</span></div>
+          <button class="anterior" type="button" aria-label="Sabor anterior"></button>
+          <button class="proximo" type="button" aria-label="Próximo sabor"></button>
+        </div>
+        <div id="rotulos"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="painel" aria-labelledby="titulo-painel">
+    <div class="cabecalho">
+      <h2 id="titulo-painel">Faça o seu</h2>
+      <button class="fechar" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div id="guia" hidden>
+      <p>Escolha o copo para personalizar seu açaí.</p>
+      <div id="comparar"></div>
+    </div>
+    <section id="montador" hidden>
+      <div class="preview">
+        <div id="copo" class="copo" aria-hidden="true"><div class="recheio"></div><img src="./assets/imagens/marca.webp" alt=""></div>
+        <div class="resumo-copo"><h3 id="nome-base"></h3><span id="quantidade"></span><button type="button" class="texto-link" id="limpar">Limpar ingredientes</button></div>
+      </div>
+      <div class="opcoes">
+        <fieldset><legend>Tamanho</legend><div id="tamanhos" class="itens"></div></fieldset>
+        <div id="ingredientes"></div>
+      </div>
+      <div class="acoes">
+        <button type="button" id="restaurar" class="texto-link">Restaurar</button>
+        <button type="button" class="principal" id="concluir">Ver combinação</button>
+      </div>
+    </section>
+    <section id="resultado" hidden>
+      <div class="preview"><div id="copo-final" class="copo" aria-hidden="true"></div><div><h3 id="medida-final"></h3><p id="lista-final"></p></div></div>
+      <p class="aviso">Você pode guardar a receita. Este projeto da Quasar Studio é fictício e não recebe pedidos.</p>
+      <div class="acoes"><button type="button" class="texto-link" id="editar">Editar</button><button type="button" class="principal" id="copiar">Copiar receita</button></div>
+      <p role="status" id="status"></p>
+      <textarea hidden id="manual" aria-label="Receita para copiar" readonly></textarea>
+    </section>
+  </dialog>
+  <noscript>Ative o JavaScript para girar os sabores e montar seu açaí.</noscript>
+</body>
+</html>
